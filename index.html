@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spring Notes 1(theory),4,5</title>
+
+  <style>
+    /* THEME VARIABLES */
+    :root {
+      --bg:#ffffff; 
+      --text:#0b1220; 
+      --card:#f5f7fb; 
+      --muted:#556;
+      --accent:#0b5fff; 
+      --console-bg:#e9eef8; 
+      --console-text:#07203a;
+      --heading-bg:#eef5ff;
+      --pre-bg:#0b1220;
+      --pre-text:#eaf1ff;
+    }
+    
+    /* DARK MODE */
+    body.dark {
+      --bg:#071018; 
+      --text:#e6eef6; 
+      --card:#0b1220; 
+      --muted:#9aa6b2;
+      --accent:#58a6ff; 
+      --console-bg:#0b1220; 
+      --console-text:#dbeafe;
+      --heading-bg:#021022;
+      --pre-bg:#0f1a28;
+      --pre-text:#d9e6ff;
+    }
+
+    * { box-sizing: border-box }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .25s linear, color .25s linear;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #6ec1ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .controls { display: flex; gap: 8px; align-items: center; }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.25s ease;
+    }
+
+    .btn:hover { background-color: #0a3fc8; }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(0,0,0,0.06);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    pre.code {
+      background: var(--pre-bg);
+      color: var(--pre-text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* TABLES */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      overflow-x: auto;
+      display: block;
+    }
+    th, td {
+      border: 1px solid #9993;
+      padding: 8px;
+    }
+
+    /* MOBILE RESPONSIVENESS */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+        font-size: 15px;
+      }
+
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .container {
+        width: 100%;
+        padding: 0;
+      }
+
+      pre.code {
+        font-size: 13px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SB</div>
+        <h1>Spring Notes — 1(theory),4,5</h1>
+      </div>
+
+      <div class="controls">
+        <button id="toggleTheme" class="btn ghost">Toggle Theme</button>
+      </div>
+    </header>
+
+    <main>
+
+    <main>
+      <!-- SPRING OVERVIEW -->
+      <section id="overview" class="card">
+        <h2>Spring Framework Overview — Why Spring is Popular</h2>
+        <p>Spring is the most popular Java framework because it makes Java applications faster, simpler, and safer. It is widely used and trusted globally by many companies like <strong>Google</strong>, <strong>Amazon</strong>, etc.</p>
+
+        <h3>Flexibility</h3>
+        <ul>
+          <li>Supports building web apps, microservices, cloud apps</li>
+          <li>Highly productive — Spring Boot makes starting projects quick with auto-configuration and embedded servers</li>
+        </ul>
+
+        <h3>Performance &amp; Efficiency</h3>
+        <ul>
+          <li>Fast startup and shutdown</li>
+          <li>Optimized memory usage</li>
+          <li>High scalability</li>
+          <li>Works with many technologies</li>
+          <li>Reduces coding effort by minimizing boilerplate code and saving time</li>
+          <li>Supports different application types like web services, microservices, REST APIs</li>
+          <li>Facilitates isolated unit tests through dependency injection</li>
+        </ul>
+      </section>
+
+      <!-- CHARACTERISTICS -->
+      <section id="characteristics" class="card">
+        <h2>Spring Framework Characteristics</h2>
+        <ul>
+          <li>Modular, powerful, and lightweight framework used to build enterprise-level Java applications</li>
+          <li>Allows building apps using POJOs</li>
+          <li>Provides non-invasive architecture</li>
+          <li>Minimal dependency on Spring APIs</li>
+          <li>Works with Java SE and Java EE models</li>
+          <li>Provides modules for web, data access, etc.</li>
+        </ul>
+      </section>
+
+      <!-- ADVANTAGES -->
+      <section id="advantages" class="card">
+        <h2>Advantages</h2>
+        <ul>
+          <li>Execute Java methods inside transactions without using transactional APIs</li>
+          <li>Convert Spring Java methods into remote procedures without SOAP complexity</li>
+          <li>Expose methods for management through JMX without handling JMX API manually</li>
+        </ul>
+      </section>
+
+      <!-- SPRING BOOT -->
+      <section id="boot" class="card">
+        <h2>Why Spring Boot?</h2>
+        <p>Spring Boot is built on Spring Framework to simplify creating production-ready applications by addressing key challenges:</p>
+        <ul>
+          <li>No manual configuration</li>
+          <li>No need to write long XML or Java config for every bean</li>
+          <li>Provides auto-configuration</li>
+          <li>Embedded servers (apps run directly using embedded Tomcat)</li>
+          <li>No external server setup</li>
+          <li>Starter dependencies instead of adding many individual JARs</li>
+          <li>Production-ready features and faster deployment</li>
+        </ul>
+      </section>
+
+      <!-- DI BEST PRACTICES -->
+      <section id="di" class="card">
+        <h2>Best Practices for Dependency Injection in Spring</h2>
+        <h3>1. Prefer Constructor Injection</h3>
+        <ul>
+          <li>Encourages immutability because dependencies are set once during object creation</li>
+          <li>Easy to write unit tests by clearly defining required dependencies</li>
+        </ul>
+
+        <h3>2. Avoid Field Injection</h3>
+        <ul>
+          <li>Difficult to test since dependencies are hidden inside the class</li>
+          <li>Cannot mark fields as final, losing immutability</li>
+        </ul>
+
+        <h3>3. Immutable Beans</h3>
+        <ul>
+          <li>Mark dependency fields as final</li>
+          <li>Require them through constructors to ensure object state cannot change unexpectedly</li>
+        </ul>
+
+        <h3>4. Avoid Static State</h3>
+        <ul>
+          <li>Static fields are not managed by Spring</li>
+          <li>Breaks dependency injection patterns</li>
+        </ul>
+<h1>Unit-4 — Service-Oriented Architecture (SOA) in Web Services</h1>
+    
+    <h2>Introduction</h2>
+    <p><em>SOA is an architectural pattern where business logic or individual functions are modularized and exposed as independent services that can be reused and integrated over a network.</em></p>
+    
+    <h2>Key Features of SOA</h2>
+    <ul>
+      <li><strong>Loose Coupling</strong> – Services are independent; changes in one service do not affect others.</li>
+      <li><strong>Interoperability</strong> – Services communicate across platforms and languages using standard protocols.</li>
+      <li><strong>Reusability</strong> – Services can be reused across applications.</li>
+      <li><strong>Discoverability</strong> – Services can be found and used via a registry.</li>
+      <li><strong>Composability</strong> – Multiple services can be combined into composite services.</li>
+    </ul>
+    
+    <h2>Key Components of SOA</h2>
+    <ul>
+      <li>Services – Independent functional units.</li>
+      <li>Service Contract – Defines interface (WSDL).</li>
+      <li>Service Registry – Stores published services (UDDI).</li>
+      <li>Service Bus (ESB) – Middleware for routing & messaging.</li>
+      <li>Service Provider – Hosts the service.</li>
+      <li>Service Consumer – Invokes the service.</li>
+    </ul>
+    
+    <h2>Working of SOA</h2>
+    <ol>
+      <li>Service Provider publishes service details (like WSDL) in the Service Registry.</li>
+      <li>Service Consumer finds the required service in the Registry.</li>
+      <li>Consumer binds and invokes the service using standard protocols (SOAP/HTTP).</li>
+    </ol>
+    
+    <h2>SOA Roles</h2>
+    <table>
+      <thead>
+        <tr><th>Role</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Service Provider</td><td>Creates and hosts the service, publishes its details.</td></tr>
+        <tr><td>Service Consumer (Client)</td><td>Requests and consumes the service.</td></tr>
+        <tr><td>Service Registry (Broker)</td><td>Directory for registering and discovering services.</td></tr>
+      </tbody>
+    </table>
+    
+    <h2>How SOA Promotes Reusability & Flexibility</h2>
+    <ul>
+      <li>Services are independent and can be reused across applications.</li>
+      <li>Applications can be composed from existing services.</li>
+      <li>Services can be replaced or updated without impacting others.</li>
+      <li>Communication uses standard protocols (SOAP, HTTP, XML, JSON).</li>
+      <li>Organizations can adapt quickly by reconfiguring services.</li>
+    </ul>
+    
+    <h2>What Are Web Services?</h2>
+    <p>A standardized way for applications to communicate and exchange data over a network using open protocols like HTTP, XML, JSON, and SOAP. Enables interoperability across platforms and languages.</p>
+    
+    <h2>Why Web Services?</h2>
+    <ul>
+      <li><strong>Platform Independent</strong> – communication using standard formats.</li>
+      <li><strong>Language Independent</strong> – standard data formats, not language-specific.</li>
+      <li><strong>Loose Coupling</strong> – only interface required.</li>
+      <li><strong>Standard Protocols</strong> – HTTP/HTTPS, SOAP, WSDL/UDDI, XML/JSON.</li>
+      <li><strong>Internet/Intranet Communication</strong> – works over public, private, cloud, IoT networks.</li>
+    </ul>
+    
+    <h2>Fundamental Concept of a "Service"</h2>
+    <ul>
+      <li>Self-contained unit performing a specific task.</li>
+      <li>Discoverable, reusable, modular.</li>
+      <li>Accessible over network using standard protocols.</li>
+    </ul>
+    
+    <h2>Types of Web Services</h2>
+    <table>
+      <thead>
+        <tr><th>SOAP Web Services</th><th>RESTful Web Services</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Protocol-based, XML messaging, SOAP & WSDL, strong security, complex, enterprise systems, transactional support.
+          </td>
+          <td>
+            Based on REST, uses JSON/XML, HTTP methods, lightweight, stateless, fast, suitable for web/mobile/cloud.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <h2>Role of Standards & Protocols</h2>
+    <ul>
+      <li>Communication: HTTP/HTTPS, SMTP/FTP</li>
+      <li>Data Format: XML (SOAP), JSON (REST)</li>
+      <li>Service Description: WSDL, OpenAPI/Swagger</li>
+      <li>Discovery: UDDI</li>
+      <li>Ensures interoperability across systems.</li>
+    </ul>
+    
+    <h2>Real-World Use Cases</h2>
+    <ul>
+      <li><strong>SOAP:</strong> Banking, Telecom, Enterprise, Government</li>
+      <li><strong>REST:</strong> Social media, E-commerce, Mobile, Cloud</li>
+    </ul>
+
+    <h2>SOAP Message Structure</h2>
+    <ul>
+      <li>Envelope – root element declaring namespaces.</li>
+      <li>Header (optional) – meta info like tokens, routing.</li>
+      <li>Body – actual request/response data.</li>
+    </ul>
+
+    <h2>HTTP Methods in REST (CRUD)</h2>
+    <table>
+      <thead>
+        <tr><th>HTTP Method</th><th>Purpose</th><th>CRUD</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>GET</td><td>Retrieve resource</td><td>READ</td><td>/students/101</td></tr>
+        <tr><td>POST</td><td>Create new resource</td><td>CREATE</td><td>/students</td></tr>
+        <tr><td>PUT</td><td>Update existing</td><td>UPDATE</td><td>/students/101</td></tr>
+        <tr><td>DELETE</td><td>Delete resource</td><td>DELETE</td><td>/students/101</td></tr>
+      </tbody>
+    </table>
+
+    <h2>REST CRUD Example (Conceptual)</h2>
+    <p>A StudentService exposes saveStudent(), getStudentById(), updateStudent(), deleteStudent() via REST endpoints.</p>
+
+    <h2>Creating RESTful Web Service (Spring Boot) – Steps</h2>
+    <ol>
+      <li>Annotate class with <code>@RestController</code></li>
+      <li>Map methods with <code>@GetMapping</code>, <code>@PostMapping</code>, etc.</li>
+      <li>Use <code>@RequestBody</code>, <code>@PathVariable</code> for data handling</li>
+      <li>Run app and access endpoints (e.g., <a href="http://localhost:8080/students">http://localhost:8080/students</a>)</li>
+    </ol>
+
+    <h3>Example Controller</h3>
+    <pre class="code">@RestController
+@RequestMapping("/students")
+public class StudentController {
+  
+    // CREATE → POST /students
+    @PostMapping
+    public String createStudent() {
+        return "Student Created";
+    }
+
+    // READ → GET /students/{id}
+    @GetMapping("/{id}")
+    public String getStudent(@PathVariable int id) {
+        return "Student Details for ID: " + id;
+    }
+
+    // UPDATE → PUT /students/{id}
+    @PutMapping("/{id}")
+    public String updateStudent(@PathVariable int id) {
+        return "Student Updated with ID: " + id;
+    }
+
+    // DELETE → DELETE /students/{id}
+    @DeleteMapping("/{id}")
+    public String deleteStudent(@PathVariable int id) {
+        return "Student Deleted with ID: " + id;
+    }
+}
+</pre>
+  </article>
+
+  <article class="card">
+    <h1>Unit-5 — REST, ResponseEntity, Validation, Security, Versioning</h1>
+    
+    <h2>Using ResponseEntity</h2>
+    <p><code>ResponseEntity&lt;T&gt;</code> represents the HTTP response body, status, and headers.</p>
+    <pre class="code">@GetMapping("/{id}")
+public ResponseEntity&lt;Student&gt; getStudent(@PathVariable int id) {
+    Student student = service.findById(id);
+    if (student != null) {
+        return ResponseEntity.ok(student); // 200 OK
+    } else {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build(); // 404 Not Found
+    }
+}
+</pre>
+    <h2>When to use ResponseEntity</h2>
+    <ul>
+      <li>Return HTTP status codes other than 200</li>
+      <li>Customize headers</li>
+      <li>Detailed REST API responses</li>
+    </ul>
+
+    <h2>Parameter Injection in Spring REST</h2>
+    <p>Annotations to extract request data:</p>
+    <table>
+      <thead>
+        <tr><th>Annotation</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>@PathVariable</td><td>Extract from URL path</td></tr>
+        <tr><td>@RequestParam</td><td>Extract from URL query parameter</td></tr>
+        <tr><td>@MatrixVariable</td><td>Extract matrix parameter</td></tr>
+        <tr><td>@RequestHeader</td><td>Extract HTTP header value</td></tr>
+        <tr><td>@CookieValue</td><td>Extract cookie value</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Example Controller with Various Annotations</h3>
+    <pre class="code">@RestController
+@RequestMapping("/request")
+public class A {
+
+    @GetMapping("/get/{sub1}")
+    public String get(@PathVariable String sub1) {
+        return "PathVariable value: " + sub1;
+    }
+
+    @PostMapping("/post")
+    public String post(@RequestParam String sub2) {
+        return "RequestParam value: " + sub2;
+    }
+
+    @PutMapping("/put/{data}")
+    public String put(@MatrixVariable(pathVar = "data") String sub3) {
+        return "MatrixVariable value: " + sub3;
+    }
+}
+</pre>
+
+    <h2>Using @RequestBody in Spring REST</h2>
+    <p>Automatically convert JSON/XML request body to Java objects.</p>
+    <pre class="code">@PostMapping
+public String addStudent(@RequestBody Student student) {
+    service.save(student);
+    return "Student added successfully!";
+}
+</pre>
+
+    <h2>Securing Spring REST Endpoints</h2>
+    <p>Use Spring Security with:</p>
+    <ul>
+      <li>Basic Authentication</li>
+      <li>JWT Token Authentication</li>
+      <li>Role-Based Access Control (RBAC)</li>
+      <li>CORS Configuration</li>
+    </ul>
+
+    <h3>Example Security Config Snippet</h3>
+    <pre class="code">@EnableWebSecurity
+@Configuration
+public class SecurityConfig {
+    // configure http security, roles, JWT, etc.
+}
+</pre>
+
+    <h2>Versioning Strategies</h2>
+    <ul>
+      <li>URI Versioning (e.g., /api/v1/students)</li>
+      <li>Request Parameter Versioning</li>
+      <li>Header Versioning</li>
+      <li>MIME Type Versioning (Accept header)</li>
+    </ul>
+
+    <h2>Best Practices for Versioning</h2>
+    <ul>
+      <li>Maintain older versions until clients migrate</li>
+      <li>Document clearly (Swagger/OpenAPI)</li>
+      <li>Avoid breaking changes</li>
+      <li>Prefer simple, readable versioning</li>
+    </ul>
+
+    <h2>Data Validation in Spring REST</h2>
+    <p>Use validation annotations in DTOs like <code>@Valid</code>, <code>@NotBlank</code>, <code>@NotNull</code>, <code>@Size</code>, <code>@Min</code>, <code>@Max</code>.</p>
+    <pre class="code">// DTO example
+public class Student {
+    @NotBlank(message = "Cannot be blank")
+    @Size(min = 3, max = 20)
+    public String name;
+
+    @Min(18)
+    @Max(60)
+    public int age;
+}
+</pre>
+
+    <h2>Exception Handling in Spring REST</h2>
+    <p>Use <code>@ExceptionHandler</code> and <code>@ControllerAdvice</code> for centralized, consistent error handling.</p>
+    <pre class="code">public class StudentNotFoundException extends RuntimeException {
+    public StudentNotFoundException(String message) {
+        super(message);
+    }
+}
+
+// Controller-level
+@ExceptionHandler(StudentNotFoundException.class)
+public String handleStudentNotFound(StudentNotFoundException ex) {
+    return "Error: " + ex.getMessage();
+}
+
+// Global handler
+@ControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(StudentNotFoundException.class)
+    public String handleStudentNotFound(StudentNotFoundException ex) {
+        return "Error: " + ex.getMessage();
+    }
+}
+</pre>
+
+    <h2>Enabling CORS in Spring REST</h2>
+    <p>Method-level with <code>@CrossOrigin</code>:</p>
+    <pre class="code">@RestController
+@RequestMapping("/students")
+public class StudentController {
+
+    @CrossOrigin(origins = "http://localhost:3000")
+    @GetMapping("/{id}")
+    public String getStudent(@PathVariable int id) {
+        return "Student ID: " + id;
+    }
+}
+</pre>
+    <p>Global configuration with <code>WebMvcConfigurer</code>:</p>
+    <pre class="code">@Configuration
+public class CorsConfig implements WebMvcConfigurer {
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/**")
+                .allowedOrigins("*")
+                .allowedMethods("GET", "POST", "PUT", "DELETE");
+    }
+}
+</pre>
+  </article>
+      </section>
+    </main>
+           
+<footer>© 2025 Spring Notes</footer>
+
+<script>
+  // theme persistence and toggle
+  const body = document.body;
+  const toggle = document.getElementById('toggleTheme');
+
+  // load saved theme
+  if (localStorage.getItem('spring-theme') === 'dark') {
+    body.classList.add('dark');
+  }
+
+  // toggle theme
+  toggle.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    localStorage.setItem(
+      'spring-theme',
+      body.classList.contains('dark') ? 'dark' : 'light'
+    );
+  });
+</script>
+
+</html>
